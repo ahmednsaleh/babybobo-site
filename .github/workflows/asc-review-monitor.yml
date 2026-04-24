@@ -1,0 +1,19 @@
+name: App Store Review Monitor
+on:
+  schedule:
+    - cron: '0 */3 * * *'   # every 3h
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: hakaru/appstore-review-monitor@v1
+        with:
+          app-id: ${{ secrets.APP_STORE_APP_ID }}
+          asc-key-id: ${{ secrets.ASC_KEY_ID }}
+          asc-issuer-id: ${{ secrets.ASC_ISSUER_ID }}
+          asc-private-key: ${{ secrets.ASC_PRIVATE_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
